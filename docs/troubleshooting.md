@@ -35,5 +35,5 @@
 - **Symptom:** Even with `start_period`, the database took ~105s to become ready; the image build took ~13 minutes.
 - **Investigation:** Postgres logs showed a 61s fsync of a small data directory and a 25s checkpoint to write 3 buffers, so this was host I/O, not configuration.
 - **Cause:** A Kubernetes cluster (AWX from a previous lab) still running on Docker Desktop, competing for disk and memory.
-- **Fix:** Stopped the cluster. Verified by timing a restart: Restart after stopping the cluster: whole stack healthy in 12.5s (was ~185s and failing); Postgres ready in under 1 second..
+- **Fix:** Stopped the cluster. Verified by timing a restart: whole stack healthy in 12.5s (was ~185s and failing); Postgres ready in under 1 second.
 - **Lesson:** When config is ruled out by evidence, look one layer down, and check what else is running on the host.

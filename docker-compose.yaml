@@ -1,12 +1,12 @@
 services:
   db:
-    image: postgres:16                    # same Postgres image as before
+    image: postgres:16
     environment:
       POSTGRES_USER: referrals
       POSTGRES_DB: referrals
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
-      - db-data:/var/lib/postgresql/data   # a named volume, e.g. db-data
+      - db-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U referrals -d referrals"]
       interval: 5s
@@ -14,10 +14,9 @@ services:
       retries: 5
       start_period: 60s
     restart: unless-stopped
-    # No "ports:" here. Think about why.
 
   app:
-    build: ./app                      # the folder that holds your Dockerfile
+    build: ./app
     environment:
       DATABASE_URL: postgresql+psycopg://referrals:${POSTGRES_PASSWORD}@db:5432/referrals
     ports:
@@ -28,4 +27,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  db-data:                              # declare the named volume here
+  db-data:
