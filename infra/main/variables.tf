@@ -11,6 +11,7 @@ variable "vpc_cidr" {
 }
 
 variable "public_subnet_cidrs" {
+  description = "The CIDR blocks for the public subnets."
   type = list(string)
 
   default = [
@@ -20,6 +21,7 @@ variable "public_subnet_cidrs" {
 }
 
 variable "private_subnet_cidrs" {
+  description = "The CIDR blocks for the private subnets."
   type = list(string)
 
   default = [

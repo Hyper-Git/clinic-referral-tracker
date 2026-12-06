@@ -37,3 +37,9 @@
 - **Cause:** A Kubernetes cluster (AWX from a previous lab) still running on Docker Desktop, competing for disk and memory.
 - **Fix:** Stopped the cluster. Verified by timing a restart: whole stack healthy in 12.5s (was ~185s and failing); Postgres ready in under 1 second.
 - **Lesson:** When config is ruled out by evidence, look one layer down, and check what else is running on the host.
+
+## 7. Terraform looked for a provider called "nat"
+- **Symptom:** `terraform init` failed: `provider registry does not have a provider named hashicorp/nat`.
+- **Cause:** A resource type was written as `nat_gateway` instead of `aws_nat_gateway`. Terraform takes the provider name from the prefix before the first underscore.
+- **Fix:** Corrected the resource type.
+- **Lesson:** The error's suggested fix (`init -upgrade`) didn't apply. Find the cause before following the suggestion.
