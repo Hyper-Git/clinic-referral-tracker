@@ -43,7 +43,7 @@ Open http://localhost:8000. Stop with `docker compose down` (data is kept in a n
 ## Progress
 - [x] Phase 0: Repo, budget alerts, decision records
 - [x] Phase 1: App running in Docker locally
-- [ ] Phase 2: Terraform: VPC, networking, security, remote state
+- [x] Phase 2: Terraform: VPC, networking, security, remote state
 - [ ] Phase 3: EC2, IAM, load balancer, app live
 - [ ] Phase 4: Bash deploy and backup scripts
 - [ ] Phase 5: Monitoring and alerting
