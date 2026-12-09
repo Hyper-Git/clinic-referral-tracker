@@ -1,4 +1,4 @@
-# Private repositiry for the clinic referal tracker images
+# Private repository for the clinic referral tracker images
 resource "aws_ecr_repository" "app" {
   name                 = var.project_name
   image_tag_mutability = "IMMUTABLE"
