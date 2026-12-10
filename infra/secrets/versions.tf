@@ -1,7 +1,7 @@
 # AWS provider configuration for Terraform
 
 terraform {
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.11.0"
   backend "s3" {
     bucket       = "clinic-referral-tracker-terraform-state-377977678666"
     key          = "clinic-referral-tracker/secrets.tfstate"
