@@ -2,7 +2,7 @@ data "aws_ecr_repository" "app" {
   name = var.project_name
 }
 
-
+data "aws_caller_identity" "current" {}
 
 resource "aws_iam_role" "app" {
   name = "${var.project_name}-app-role"
@@ -48,6 +48,21 @@ resource "aws_iam_role_policy" "ecr_pull" {
         Resource = data.aws_ecr_repository.app.arn
       }
     ]
+  })
+}
+
+resource "aws_iam_role_policy" "db_password_read" {
+  name = "${var.project_name}-db-password-read"
+  role = aws_iam_role.app.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid      = "ReadDbPasswordOnly"
+      Effect   = "Allow"
+      Action   = "ssm:GetParameter"
+      Resource = "arn:aws:ssm:eu-west-2:${data.aws_caller_identity.current.account_id}:parameter/${var.project_name}/db_password"
+    }]
   })
 }
 
